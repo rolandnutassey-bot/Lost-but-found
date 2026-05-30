@@ -1,13 +1,15 @@
 <?php
 include "db.php";
 
-$sql="SELECT * FROM reports";
-$result=$conn->query($sql);
+header('Content-Type: application/json');
 
-$data=[];
+$sql = "SELECT id, item_name, location, latitude, longitude, status, image FROM reports";
+$result = $conn->query($sql);
 
-while($row=$result->fetch_assoc()){
-$data[]=$row;
+$data = [];
+
+while ($row = $result->fetch_assoc()) {
+    $data[] = $row;
 }
 
 echo json_encode($data);

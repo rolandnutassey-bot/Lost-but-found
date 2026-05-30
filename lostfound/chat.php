@@ -2,12 +2,19 @@
 session_start();
 include "db.php";
 
-if(!isset($_SESSION['user_id'])){
-header("Location: login.php");
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit;
 }
 
-$item_id=$_GET['item'];
-$receiver=$_GET['user'];
+$item_id = isset($_GET['item']) ? (int)$_GET['item'] : 0;
+$receiver = isset($_GET['user']) ? (int)$_GET['user'] : 0;
+
+if ($item_id <= 0 || $receiver <= 0) {
+    http_response_code(400);
+    echo "Invalid parameters.";
+    exit;
+}
 
 ?>
 
@@ -16,8 +23,8 @@ $receiver=$_GET['user'];
 <div id="chat-box"></div>
 
 <form id="chat-form">
-<input type="hidden" id="receiver" value="<?php echo $receiver; ?>">
-<input type="hidden" id="item" value="<?php echo $item_id; ?>">
+<input type="hidden" id="receiver" value="<?php echo (int)$receiver; ?>">
+<input type="hidden" id="item" value="<?php echo (int)$item_id; ?>">
 <input type="text" id="message" placeholder="Type message">
 <button type="submit">Send</button>
 </form>
