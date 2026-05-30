@@ -118,21 +118,7 @@ session_start();
 <!-- REPORT -->
 <section id="report">
 <h2>Report an Item</h2>
-<?php
-// Test if uploads directory is writable
-$upload_dir = 'uploads/';
-if (file_exists($upload_dir)) {
-    echo '<p style="color:green;">✓ Uploads directory exists</p>';
-    if (is_writable($upload_dir)) {
-        echo '<p style="color:green;">✓ Uploads directory is writable</p>';
-    } else {
-        echo '<p style="color:red;">✗ Uploads directory is NOT writable</p>';
-    }
-} else {
-    echo '<p style="color:red;">✗ Uploads directory does NOT exist. Creating now...</p>';
-    mkdir($upload_dir, 0777, true);
-}
-?>
+
 <form action="submit_report.php" method="POST" enctype="multipart/form-data">
     <input name="item_name" placeholder="Item Name" required>
     
@@ -171,14 +157,15 @@ include "db.php";
 
 // Check if connection exists
 if (!isset($conn) || $conn->connect_error) {
-    echo "<p style='text-align:center; padding:20px; color:red;'>Database connection failed: " . ($conn->connect_error ?? "Connection not established") . "</p>";
+    echo "<p style='text-align:center; padding:20px;'>Service temporarily unavailable.</p>";
 } else {
     $sql = "SELECT * FROM reports ORDER BY created_at DESC";
     $result = $conn->query($sql);
     
     // Check if query failed
     if ($result === false) {
-        echo "<p style='text-align:center; padding:20px; color:red;'>Query failed: " . $conn->error . "</p>";
+        error_log("Query failed: " . $conn->error);
+        echo "<p style='text-align:center; padding:20px;'>Unable to load items. Please try again later.</p>";
     } elseif($result->num_rows > 0) {
         // Start the while loop HERE
         while($row = $result->fetch_assoc()) {
@@ -200,15 +187,6 @@ if (!isset($conn) || $conn->connect_error) {
         } // End of while loop - THIS is where the loop ends
     } else {
         echo "<p style='text-align:center; padding:20px;'>No items found yet. Be the first to report!</p>";
-    }
-}
-?><?php
-// Add this temporarily to your items section to debug
-$check_sql = "SELECT image FROM reports";
-$check_result = $conn->query($check_sql);
-if ($check_result) {
-    while($check_row = $check_result->fetch_assoc()) {
-        echo "<!-- Stored image: " . $check_row['image'] . " -->";
     }
 }
 ?>

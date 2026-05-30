@@ -12,13 +12,13 @@ $mail->isSMTP();
 $mail->Host = 'smtp.gmail.com';
 $mail->SMTPAuth = true;
 
-$mail->Username = 'your_email@gmail.com';
-$mail->Password = 'your_app_password';
+$mail->Username = getenv('SMTP_USERNAME');
+$mail->Password = getenv('SMTP_PASSWORD');
 
 $mail->SMTPSecure = 'tls';
 $mail->Port = 587;
 
-$mail->setFrom('your_email@gmail.com','Lost & Found');
+$mail->setFrom(getenv('SMTP_USERNAME'), 'Lost & Found');
 $mail->addAddress($email);
 
 $mail->Subject = "Matching Item Found";

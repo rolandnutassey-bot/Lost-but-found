@@ -299,33 +299,8 @@
 </html>
 
 <?php
-// ============================================================
-// REGISTRATION BACKEND LOGIC (fully integrated)
-// This code works exactly like a standard register script:
-// - Connects via db.php (same as your login)
-// - Validates input, hashes password, inserts user (default role 'user')
-// - Shows error or success message inside modern glass design
-// - Prevents duplicate emails
-// - Preserves session if needed (you can redirect after success)
-// ============================================================
-// Include database connection (ensure db.php exists and defines $conn)
-// If you don't have db.php, adjust the path or create connection below.
-// For safety, we check if file exists, else show error.
-if (file_exists('db.php')) {
-    include 'db.php';
-} else {
-    // Fallback: simple MySQLi connection example (adjust credentials)
-    // Replace with your actual DB credentials if db.php is missing
-    $servername = "localhost";
-    $username = "root";
-    $password = "";
-    $dbname = "your_database";
-    
-    $conn = new mysqli($servername, $username, $password, $dbname);
-    if ($conn->connect_error) {
-        die("Connection failed: " . $conn->connect_error);
-    }
-}
+
+include 'db.php';
 
 // Process registration form
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
